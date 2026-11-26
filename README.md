@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Noor Mahal Furniture: catalogue demo
 
-## Getting Started
+Demo catalogue website for a Sialkot furniture showroom.
+Next.js (App Router) + TypeScript + Tailwind CSS. The name, logo, colours,
+phone number and photos are all placeholders.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Other scripts: `npm run build`, `npm run start`, `npm run lint`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things are
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| What | File |
+| --- | --- |
+| Shop name, WhatsApp number, address, hours, **price mode** | `src/config/site.ts` |
+| Demo products and categories | `src/data/products.ts` |
+| The only functions the UI uses to read data | `src/lib/catalogue.ts` |
+| WhatsApp message builders | `src/lib/whatsapp.ts` |
+| Colours and fonts (the "Heritage" theme) | `src/app/globals.css` |
+| Placeholder images | `public/placeholders/` (made by `scripts/generate-placeholders.mjs`) |
 
-## Learn More
+## Pages
 
-To learn more about Next.js, take a look at the following resources:
+- `/` home
+- `/products` every design, grouped by category
+- `/category/[slug]` one category
+- `/product/[slug]` one design, with the WhatsApp buttons
+- `/about`, `/contact`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Common changes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Real WhatsApp number**: `whatsappNumber` in `src/config/site.ts`
+  (digits only, with country code, e.g. `923001234567`).
+- **Prices**: set `priceMode` to `"hidden"`, `"contact"` or `"show"`.
+  `"show"` displays `product.price` when it exists.
+- **Add a product**: add an object to `products` in `src/data/products.ts`
+  and put its photo in `public/`.
+- **Real domain** (so WhatsApp messages carry correct product links):
+  create `.env.local` with `NEXT_PUBLIC_SITE_URL=https://yourdomain.com`.
+- **Map**: paste the Google Maps embed into `src/app/contact/page.tsx`.
 
-## Deploy on Vercel
+## Moving to a CMS or database later
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Only `src/lib/catalogue.ts` reads product data. Rewrite the bodies of those
+functions to query Sanity, Payload, Supabase, etc. Return the same types and
+no page or component needs to change.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Note on Next.js version
+
+This project uses Next.js 16 with Cache Components enabled
+(`cacheComponents` in `next.config.ts`). In that mode, things like
+`new Date()` during render must be cached or moved to the client
+(see `src/components/Footer.tsx`).
