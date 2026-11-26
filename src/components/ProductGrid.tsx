@@ -1,4 +1,5 @@
 import type { Product } from "@/lib/catalogue";
+import { Reveal } from "./motion/Reveal";
 import { ProductCard } from "./ProductCard";
 
 export function ProductGrid({ products }: { products: Product[] }) {
@@ -11,8 +12,11 @@ export function ProductGrid({ products }: { products: Product[] }) {
   }
   return (
     <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-      {products.map((p) => (
-        <ProductCard key={p.id} product={p} />
+      {products.map((p, i) => (
+        // Small per-column delay makes a row ripple in from left to right.
+        <Reveal key={p.id} delay={(i % 4) * 0.06} y={20}>
+          <ProductCard product={p} />
+        </Reveal>
       ))}
     </div>
   );

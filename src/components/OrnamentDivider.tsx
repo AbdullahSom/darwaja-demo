@@ -1,8 +1,14 @@
-/** Thin gold rule with a diamond in the middle. */
-export function OrnamentDivider({ className = "" }: { className?: string }) {
+/** Thin rule with a diamond in the middle. */
+export function OrnamentDivider({
+  className = "",
+  colorClass = "text-gold-500",
+}: {
+  className?: string;
+  colorClass?: string;
+}) {
   return (
     <div
-      className={`flex items-center justify-center gap-3 text-gold-500 ${className}`}
+      className={`flex items-center justify-center gap-3 ${colorClass} ${className}`}
       aria-hidden="true"
     >
       <span className="h-px w-16 bg-current opacity-60" />

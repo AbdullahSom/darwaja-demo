@@ -9,8 +9,13 @@
   --color-maroon-700: #6b1d2a;
   --color-maroon-600: #7a2433;
 
-  --color-forest-900: #173326;
-  --color-forest-700: #1f3d2f;
+  /* "Made your way" section: its own scheme, separate from maroon + gold */
+  --color-peacock-900: #0c3a42;
+  --color-peacock-700: #145562;
+  --color-coral-400: #ff8f7a;
+  --color-coral-500: #f4694f;
+  --color-mint-100: #dcf1eb;
+  --color-mint-200: #b4ddd2;
 
   --color-gold-300: #e6cb8f;
   --color-gold-400: #d9b56a;
@@ -28,8 +33,78 @@
   --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
+:root {
+  /* Height of the sticky header (promo strip + nav). */
+  --header-h: 6.25rem;
+  --d: 0s;
+}
+
 html {
   scroll-behavior: smooth;
+}
+
+/* Hide scrollbars on horizontal swipe carousels while keeping native touch scroll */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------------------------------------------------------------
+   HERO ENTRANCE (pure CSS, so it plays before any JavaScript loads)
+   --------------------------------------------------------------- */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-arch {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-in {
+  animation: hero-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0s);
+}
+
+.hero-arch {
+  animation: hero-arch 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-in,
+  .hero-arch {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Soft dot grid for the peacock "Made your way" section */
+.bg-dots {
+  background-image: radial-gradient(
+          rgba(255, 143, 122, 0.18) 1.5px,
+          transparent 1.5px
+  );
+  background-size: 26px 26px;
 }
 
 /* Subtle diamond lattice used on dark sections */

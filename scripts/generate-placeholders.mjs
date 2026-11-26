@@ -8,13 +8,14 @@ import { fileURLToPath } from "node:url";
 const outDir = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "placeholders");
 mkdirSync(outDir, { recursive: true });
 
-const GOLD = "#ecc9b3";
-const CREAM = "#fafaf8";
+const GOLD = "#d9b56a";
+const CREAM = "#f6ecd6";
 
+// [background dark, background light, furniture fill]
 const palettes = [
-  ["#1f1f1d", "#3a3a36", "#4d4d47"], // charcoal
-  ["#2a3a31", "#3f5648", "#4e6b5a"], // sage
-  ["#5a2f1f", "#8a4a30", "#a35b3b"], // clay
+  ["#4a1520", "#7a2433", "#8e3345"], // maroon
+  ["#173326", "#2a5a42", "#356d51"], // green
+  ["#2f2016", "#5b3d28", "#73502f"], // walnut
 ];
 
 const stroke = `stroke="${GOLD}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
